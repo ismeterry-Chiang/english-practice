@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第四單元：ee/ea 字母組合發音</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  color: #fff;
+}
+h1 { font-size: 1.8rem; text-align: center; margin-bottom: 6px; color: #ffd700; text-shadow: 0 0 20px rgba(255,215,0,0.5); }
+.subtitle { font-size: .95rem; color: #a0c4ff; text-align: center; margin-bottom: 24px; }
+#modeSelect { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 30px; }
+.modeBtn {
+  background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 18px; padding: 20px 28px; cursor: pointer; transition: all .25s;
+  text-align: center; min-width: 150px; color: #fff;
+}
+.modeBtn:hover { background: rgba(255,255,255,0.18); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.modeBtn .icon { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+.modeBtn .label { font-size: 1rem; font-weight: bold; }
+#gameArea {
+  width: 100%; max-width: 680px;
+  background: rgba(255,255,255,0.06); border-radius: 24px; padding: 28px 24px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
+}
+.progressWrap { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.progressBar { flex: 1; height: 10px; background: rgba(255,255,255,0.15); border-radius: 10px; overflow: hidden; }
+.progressFill { height: 100%; background: linear-gradient(90deg, #ffd700, #ff6b6b); border-radius: 10px; transition: width .4s; }
+.progressText { font-size: .85rem; color: #a0c4ff; min-width: 60px; text-align: right; }
+.scoreLine { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.scoreBox { background: rgba(255,215,0,0.15); border: 1px solid #ffd700; border-radius: 12px; padding: 6px 18px; font-size: 1.1rem; font-weight: bold; color: #ffd700; }
+.modeTag { font-size: .85rem; background: rgba(160,196,255,0.15); border: 1px solid #a0c4ff; border-radius: 12px; padding: 4px 14px; color: #a0c4ff; }
+.qCard { background: rgba(255,255,255,0.07); border-radius: 18px; padding: 24px; margin-bottom: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+.qLabel { font-size: .82rem; color: #a0c4ff; margin-bottom: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.qWord { font-size: 2.4rem; font-weight: bold; color: #fff; letter-spacing: 3px; margin-bottom: 6px; }
+.qMeaning { font-size: 1.1rem; color: #ffd700; margin-bottom: 6px; }
+.qSentence { font-size: 1rem; color: #ccc; line-height: 1.6; }
+.qSentence .blank { display: inline-block; min-width: 80px; border-bottom: 2px solid #ffd700; color: #ffd700; font-weight: bold; }
+.speakBtn {
+  background: linear-gradient(135deg, #4facfe, #00f2fe); border: none; border-radius: 50%;
+  width: 72px; height: 72px; font-size: 2rem; cursor: pointer; margin: 10px auto; display: block;
+  box-shadow: 0 4px 20px rgba(79,172,254,0.5); transition: transform .15s, box-shadow .15s;
+}
+.speakBtn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(79,172,254,0.7); }
+.speakBtn:active { transform: scale(.95); }
+.optionsGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.optBtn {
+  background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 14px; padding: 14px 10px; font-size: 1.15rem; font-weight: bold;
+  cursor: pointer; color: #fff; transition: all .2s; letter-spacing: 1px;
+}
+.optBtn:hover:not(:disabled) { background: rgba(255,255,255,0.18); border-color: #a0c4ff; transform: translateY(-2px); }
+.optBtn.correct { background: rgba(72,199,116,0.3); border-color: #48c774; color: #48c774; animation: pop .3s; }
+.optBtn.wrong { background: rgba(255,91,91,0.25); border-color: #ff5b5b; color: #ff5b5b; }
+.optBtn:disabled { cursor: not-allowed; }
+@keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.08)} 100%{transform:scale(1)} }
+.letterSlots { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; min-height: 54px; }
+.slot {
+  width: 46px; height: 52px; border-bottom: 3px solid rgba(255,255,255,0.4);
+  display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: bold;
+  color: #ffd700; background: rgba(255,255,255,0.06); border-radius: 8px 8px 0 0; transition: all .2s;
+}
+.slot.filled { border-bottom-color: #ffd700; }
+.letterPad { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0; }
+.letterTile {
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.08));
+  border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; width: 44px; height: 44px;
+  font-size: 1.2rem; font-weight: bold; cursor: pointer; color: #fff; transition: all .15s;
+  display: flex; align-items: center; justify-content: center;
+}
+.letterTile:hover:not(.used) { background: rgba(255,215,0,0.25); border-color: #ffd700; transform: scale(1.1); }
+.letterTile.used { opacity: 0.25; cursor: not-allowed; }
+.spellControls { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+.delBtn, .checkBtn { border: none; border-radius: 12px; padding: 10px 22px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all .2s; }
+.delBtn { background: rgba(255,91,91,0.25); color: #ff5b5b; border: 1px solid #ff5b5b; }
+.delBtn:hover { background: rgba(255,91,91,0.4); }
+.checkBtn { background: linear-gradient(135deg, #48c774, #20c997); color: #fff; }
+.checkBtn:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(72,199,116,0.5); }
+.feedback { text-align: center; font-size: 1.3rem; font-weight: bold; padding: 12px; border-radius: 12px; margin: 14px 0; animation: fadeIn .3s; }
+.feedback.ok { background: rgba(72,199,116,0.2); color: #48c774; border: 1px solid #48c774; }
+.feedback.no { background: rgba(255,91,91,0.2); color: #ff5b5b; border: 1px solid #ff5b5b; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+.nextBtn {
+  display: block; width: 100%; padding: 14px;
+  background: linear-gradient(135deg, #ffd700, #ffa500); border: none; border-radius: 14px;
+  font-size: 1.1rem; font-weight: bold; color: #1a1a2e; cursor: pointer; margin-top: 14px; transition: all .2s;
+}
+.nextBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,215,0,0.4); }
+#resultArea { text-align: center; padding: 20px; }
+.bigScore { font-size: 5rem; font-weight: bold; color: #ffd700; text-shadow: 0 0 30px rgba(255,215,0,0.6); margin: 16px 0; }
+.resultMsg { font-size: 1.4rem; margin-bottom: 8px; color: #fff; }
+.resultSub { font-size: 1rem; color: #a0c4ff; margin-bottom: 24px; }
+.retryBtn { background: linear-gradient(135deg, #ffd700, #ffa500); border: none; border-radius: 14px; padding: 14px 40px; font-size: 1.1rem; font-weight: bold; color: #1a1a2e; cursor: pointer; margin: 8px; transition: all .2s; }
+.retryBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,215,0,0.4); }
+.homeBtn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 14px; padding: 14px 40px; font-size: 1.1rem; color: #fff; cursor: pointer; margin: 8px; transition: all .2s; }
+.homeBtn:hover { background: rgba(255,255,255,0.2); }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<h1>🔤 第四單元：ee/ea 字母組合發音</h1>
+<p class="subtitle">ee, ea 字母組合的發音規律</p>
+<div id="modeSelect">
+  <button class="modeBtn" onclick="startMode('listen')"><span class="icon">👂</span><span class="label">聽音選字</span></button>
+  <button class="modeBtn" onclick="startMode('spell')"><span class="icon">✏️</span><span class="label">拖拉拼字</span></button>
+  <button class="modeBtn" onclick="startMode('fill')"><span class="icon">📖</span><span class="label">句子填空</span></button>
+</div>
+<div id="gameArea" class="hidden">
+  <div class="progressWrap">
+    <div class="progressBar"><div class="progressFill" id="progressFill" style="width:0%"></div></div>
+    <span class="progressText" id="progressText">0 / 10</span>
+  </div>
+  <div class="scoreLine">
+    <span class="modeTag" id="modeTag"></span>
+    <span class="scoreBox">分數：<span id="scoreDisplay">0</span></span>
+  </div>
+  <div class="qCard" id="qCard"></div>
+  <div id="listenOptions" class="hidden"><div class="optionsGrid" id="listenGrid"></div></div>
+  <div id="spellArea" class="hidden">
+    <div class="letterSlots" id="letterSlots"></div>
+    <div class="letterPad" id="letterPad"></div>
+    <div class="spellControls">
+      <button class="delBtn" onclick="deleteLetter()">⌫ 刪除</button>
+      <button class="checkBtn" onclick="checkSpell()">✔ 確認</button>
+    </div>
+  </div>
+  <div id="fillOptions" class="hidden"><div class="optionsGrid" id="fillGrid"></div></div>
+  <div class="feedback hidden" id="feedback"></div>
+  <button class="nextBtn hidden" id="nextBtn" onclick="nextQuestion()">下一題 →</button>
+</div>
+<div id="resultArea" class="hidden">
+  <div class="bigScore" id="bigScore"></div>
+  <div class="resultMsg" id="resultMsg"></div>
+  <div class="resultSub" id="resultSub"></div><br>
+  <button class="retryBtn" onclick="retryMode()">🔄 再玩一次</button>
+  <button class="homeBtn" onclick="goHome()">🏠 回主選單</button>
+</div>
+<script>
+const allWords = [{"word": "bee", "meaning": "蜜蜂", "sentence": "一隻 ___ （蜜蜂）,躲進 tree。"}, {"word": "tree", "meaning": "樹", "sentence": "躲進 ___ （樹）,沒人 see。"}, {"word": "see", "meaning": "看見", "sentence": "沒人 ___ （看見）。"}, {"word": "deep", "meaning": "深", "sentence": "懸崖 ___ （深）,開著 jeep。"}, {"word": "jeep", "meaning": "吉普車", "sentence": "開著 ___ （吉普車）,莫要 sleep。"}, {"word": "sleep", "meaning": "睡覺", "sentence": "莫要 ___ （睡覺）。"}, {"word": "pea", "meaning": "豌豆", "sentence": "一顆 ___ （豌豆）,掉進 sea。"}, {"word": "sea", "meaning": "大海", "sentence": "掉進 ___ （大海）,泡壺 tea。"}, {"word": "tea", "meaning": "茶", "sentence": "泡壺 ___ （茶）。"}, {"word": "weak", "meaning": "虛弱", "sentence": "身體 ___ （虛弱）,爬上 peak。"}, {"word": "peak", "meaning": "高峰", "sentence": "爬上 ___ （高峰）,無力 speak。"}, {"word": "speak", "meaning": "說話", "sentence": "無力 ___ （說話）。"}, {"word": "lead", "meaning": "鉛", "sentence": "吞進 ___ （鉛）,摸摸 head。"}, {"word": "head", "meaning": "頭", "sentence": "摸摸 ___ （頭）,已經 dead。"}, {"word": "dead", "meaning": "充了", "sentence": "已經 ___ （充了）。"}, {"word": "bread", "meaning": "麵包", "sentence": "吃著 ___ （麵包）,報紙 spread。"}, {"word": "spread", "meaning": "展開", "sentence": "報紙 ___ （展開）,開始 read。"}, {"word": "read", "meaning": "讀", "sentence": "開始 ___ （讀）。"}, {"word": "train", "meaning": "訓練", "sentence": "不停 ___ （訓練）,沒有 pain。"}, {"word": "pain", "meaning": "痛苦", "sentence": "沒有 ___ （痛苦）,哪有 gain。"}, {"word": "gain", "meaning": "收穫", "sentence": "哪有 ___ （收穫）。"}, {"word": "raise", "meaning": "舉起", "sentence": "把手 ___ （舉起）,老師 praise。"}, {"word": "praise", "meaning": "讚揚", "sentence": "老師 ___ （讚揚）。"}, {"word": "glue", "meaning": "膠水", "sentence": "丟了 ___ （膠水）,沒有 clue。"}, {"word": "clue", "meaning": "線索", "sentence": "沒有 ___ （線索）,臉色 blue。"}, {"word": "blue", "meaning": "藍色", "sentence": "臉色 ___ （藍色）。"}, {"word": "paw", "meaning": "爪子", "sentence": "小狗 ___ （爪子）,拿根 straw。"}, {"word": "straw", "meaning": "吸管", "sentence": "拿根 ___ （吸管）,把畫 draw。"}, {"word": "draw", "meaning": "畫", "sentence": "把畫 ___ （畫）。"}, {"word": "lawn", "meaning": "草坪", "sentence": "坐在 ___ （草坪）,學習 law。"}, {"word": "law", "meaning": "法律", "sentence": "學習 ___ （法律）。"}];
+let currentMode='',questions=[],currentQ=0,score=0,answered=false;
+let spellInput=[],spellTileUsed=[],spellTiles=[];
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function speak(text){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=0.85;u.pitch=1.05;speechSynthesis.speak(u);}
+function getWrongOptions(correct,count=3){return shuffle(allWords.filter(w=>w.word!==correct.word)).slice(0,count);}
+function startMode(mode){currentMode=mode;questions=shuffle(allWords).slice(0,10);currentQ=0;score=0;document.getElementById('modeSelect').classList.add('hidden');document.getElementById('resultArea').classList.add('hidden');document.getElementById('gameArea').classList.remove('hidden');const tags={listen:'👂 聽音選字',spell:'✏️ 拖拉拼字',fill:'📖 句子填空'};document.getElementById('modeTag').textContent=tags[mode];renderQuestion();}
+function renderQuestion(){answered=false;const q=questions[currentQ];updateProgress();document.getElementById('scoreDisplay').textContent=score;document.getElementById('feedback').classList.add('hidden');document.getElementById('nextBtn').classList.add('hidden');document.getElementById('listenOptions').classList.add('hidden');document.getElementById('spellArea').classList.add('hidden');document.getElementById('fillOptions').classList.add('hidden');if(currentMode==='listen')renderListen(q);else if(currentMode==='spell')renderSpell(q);else renderFill(q);}
+function updateProgress(){const pct=(currentQ/10)*100;document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressText').textContent=currentQ+' / 10';}
+function renderListen(q){document.getElementById('qCard').innerHTML=`<div class="qLabel">🔊 點擊喇叭，聽單字然後選出正確答案</div><button class="speakBtn" onclick="speak('${q.word}')">🔊</button><div class="qMeaning">提示：${q.meaning}</div>`;setTimeout(()=>speak(q.word),400);const opts=shuffle([q,...getWrongOptions(q)]);const grid=document.getElementById('listenGrid');grid.innerHTML='';opts.forEach(opt=>{const btn=document.createElement('button');btn.className='optBtn';btn.textContent=opt.word;btn.onclick=()=>checkAnswer(btn,opt.word,q.word,grid);grid.appendChild(btn);});document.getElementById('listenOptions').classList.remove('hidden');}
+function checkAnswer(btn,chosen,correct,grid){if(answered)return;answered=true;const btns=grid.querySelectorAll('.optBtn');btns.forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct');});if(chosen===correct){btn.classList.add('correct');showFeedback(true);score++;}else{btn.classList.add('wrong');showFeedback(false,correct);}document.getElementById('scoreDisplay').textContent=score;document.getElementById('nextBtn').classList.remove('hidden');}
+function renderSpell(q){spellInput=[];const wordLen=q.word.length;document.getElementById('qCard').innerHTML=`<div class="qLabel">✏️ 點擊字母拼出單字</div><div class="qMeaning" style="font-size:1.4rem;margin:8px 0">${q.meaning}</div><div class="qSentence">${q.sentence.replace('___','<span class="blank">　　　</span>')}</div>`;const slots=document.getElementById('letterSlots');slots.innerHTML='';for(let i=0;i<wordLen;i++){const s=document.createElement('div');s.className='slot';s.id='slot_'+i;slots.appendChild(s);}const letters=q.word.split('');const extras='abcdefghijklmnopqrstuvwxyz'.split('').filter(c=>!letters.includes(c));spellTiles=shuffle([...letters,...shuffle(extras).slice(0,Math.min(4,12-letters.length))]);spellTileUsed=new Array(spellTiles.length).fill(false);const pad=document.getElementById('letterPad');pad.innerHTML='';spellTiles.forEach((ch,idx)=>{const tile=document.createElement('button');tile.className='letterTile';tile.textContent=ch;tile.id='tile_'+idx;tile.onclick=()=>pickLetter(idx,ch);pad.appendChild(tile);});document.getElementById('spellArea').classList.remove('hidden');}
+function pickLetter(idx,ch){if(spellTileUsed[idx])return;const q=questions[currentQ];if(spellInput.length>=q.word.length)return;spellTileUsed[idx]=true;document.getElementById('tile_'+idx).classList.add('used');spellInput.push({ch,tileIdx:idx});const slotIdx=spellInput.length-1;const slot=document.getElementById('slot_'+slotIdx);slot.textContent=ch;slot.classList.add('filled');}
+function deleteLetter(){if(spellInput.length===0)return;const last=spellInput.pop();const slot=document.getElementById('slot_'+spellInput.length);slot.textContent='';slot.classList.remove('filled');spellTileUsed[last.tileIdx]=false;document.getElementById('tile_'+last.tileIdx).classList.remove('used');}
+function checkSpell(){if(answered)return;const q=questions[currentQ];const typed=spellInput.map(x=>x.ch).join('');if(typed.length===0)return;answered=true;document.querySelectorAll('.letterTile').forEach(t=>t.disabled=true);document.querySelector('.delBtn').disabled=true;document.querySelector('.checkBtn').disabled=true;if(typed.toLowerCase()===q.word.toLowerCase()){showFeedback(true);score++;document.querySelectorAll('.slot').forEach(s=>{s.style.color='#48c774';s.style.borderBottomColor='#48c774';});}else{showFeedback(false,q.word);q.word.split('').forEach((ch,i)=>{const s=document.getElementById('slot_'+i);if(s){s.textContent=ch;s.style.color='#ff5b5b';s.style.borderBottomColor='#ff5b5b';}});}document.getElementById('scoreDisplay').textContent=score;document.getElementById('nextBtn').classList.remove('hidden');}
+function renderFill(q){const sentHTML=q.sentence.replace('___',`<span class="blank">　　　</span>`);document.getElementById('qCard').innerHTML=`<div class="qLabel">📖 選出正確單字完成句子</div><div class="qSentence" style="font-size:1.1rem;line-height:2">${sentHTML}</div><div class="qMeaning" style="margin-top:8px">（${q.meaning}）</div>`;const opts=shuffle([q,...getWrongOptions(q)]);const grid=document.getElementById('fillGrid');grid.innerHTML='';opts.forEach(opt=>{const btn=document.createElement('button');btn.className='optBtn';btn.textContent=opt.word;btn.onclick=()=>checkAnswer(btn,opt.word,q.word,grid);grid.appendChild(btn);});document.getElementById('fillOptions').classList.remove('hidden');}
+function showFeedback(correct,correctWord=''){const fb=document.getElementById('feedback');fb.classList.remove('hidden','ok','no');if(correct){fb.classList.add('ok');const msgs=['🎉 太棒了！答對了！','⭐ 答對！真聰明！','🌟 完全正確！','✅ 很好！繼續加油！'];fb.textContent=msgs[Math.floor(Math.random()*msgs.length)];}else{fb.classList.add('no');fb.textContent=`❌ 答錯了！正確答案是：${correctWord}`;}}
+function nextQuestion(){currentQ++;if(currentQ>=10)showResult();else renderQuestion();}
+function showResult(){document.getElementById('gameArea').classList.add('hidden');document.getElementById('resultArea').classList.remove('hidden');document.getElementById('bigScore').textContent=score+' / 10';let msg,sub;if(score===10){msg='🏆 滿分！你是英語小達人！';sub='全部答對，太厲害了！';}else if(score>=8){msg='🌟 非常優秀！';sub='繼續練習，你可以更好！';}else if(score>=6){msg='👍 表現不錯！';sub='再多練習幾次就會更厲害！';}else if(score>=4){msg='💪 繼續加油！';sub='多練習幾次一定會進步的！';}else{msg='📚 繼續努力！';sub='多聽多練，你一定做得到！';}document.getElementById('resultMsg').textContent=msg;document.getElementById('resultSub').textContent=sub;}
+function retryMode(){document.getElementById('resultArea').classList.add('hidden');startMode(currentMode);}
+function goHome(){document.getElementById('resultArea').classList.add('hidden');document.getElementById('gameArea').classList.add('hidden');document.getElementById('modeSelect').classList.remove('hidden');}
+</script>
+</body>
+</html>

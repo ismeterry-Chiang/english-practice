@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小四英語發音互動練習</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  padding: 30px 20px 50px;
+  color: #fff;
+}
+header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+header h1 {
+  font-size: 2.2rem;
+  color: #ffd700;
+  text-shadow: 0 0 24px rgba(255,215,0,0.5);
+  margin-bottom: 8px;
+}
+header p {
+  color: #a0c4ff;
+  font-size: 1rem;
+}
+.badge {
+  display: inline-block;
+  background: rgba(255,215,0,0.15);
+  border: 1px solid #ffd700;
+  border-radius: 20px;
+  padding: 4px 16px;
+  font-size: .85rem;
+  color: #ffd700;
+  margin-top: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 24px 20px;
+  cursor: pointer;
+  transition: all .25s;
+  text-decoration: none;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 20px 20px 0 0;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+  border-color: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.1);
+}
+.card-num {
+  font-size: .78rem;
+  letter-spacing: 2px;
+  color: #a0c4ff;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.card-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.card-sub {
+  font-size: .82rem;
+  color: #aaa;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.word-count {
+  font-size: .8rem;
+  color: #a0c4ff;
+}
+.modes {
+  display: flex;
+  gap: 6px;
+  font-size: .8rem;
+}
+.mode-chip {
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 2px 8px;
+  color: #ccc;
+}
+
+footer {
+  text-align: center;
+  margin-top: 48px;
+  color: #555;
+  font-size: .85rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔤 小四英語發音互動練習</h1>
+  <p>點擊任一單元，開始三種模式的英語發音練習！</p>
+  <span class="badge">👂 聽音選字 ✏️ 拖拉拼字 📖 句子填空</span>
+</header>
+
+<div class="grid">
+
+  <a class="card" href="unit1.html" style="--accent: linear-gradient(90deg,#ff6b6b,#ffd700)">
+    <div class="card-num">Unit 01</div>
+    <div class="card-title">母音 a, e, i, o, u 發音規律</div>
+    <div class="card-sub">dad / cat / plate / wake / net / pig / kite / jog / hop / gun…</div>
+    <div class="card-footer">
+      <span class="word-count">📚 51 個單字</span>
+      <div class="modes"><span class="mode-chip">👂</span><span class="mode-chip">✏️</span><span class="mode-chip">📖</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="unit2.html" style="--accent: linear-gradient(90deg,#f093fb,#f5576c)">
+    <div class="card-num">Unit 02</div>
+    <div class="card-title">母音 +r 組合發音規律</div>
+    <div class="card-sub">car / smart / driver / shirt / bird / short / fork / nurse / turtle…</div>
+    <div class="card-footer">
+      <span class="word-count">📚 25 個單字</span>
+      <div class="modes"><span class="mode-chip">👂</span><span class="mode-chip">✏️</span><span class="mode-chip">📖</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="unit3.html" style="--accent: linear-gradient(90deg,#4facfe,#00f2fe)">
+    <div class="card-num">Unit 03</div>
+    <div class="card-title">o 及其字母組合發音規律</div>
+    <div class="card-sub">goat / oil / hook / noon / fool / round / mouse / snow / follow / cow…</div>
+    <div class="card-footer">
+      <span class="word-count">📚 39 個單字</span>
+      <div class="modes"><span class="mode-chip">👂</span><span class="mode-chip">✏️</span><span class="mode-chip">📖</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="unit4.html" style="--accent: linear-gradient(90deg,#43e97b,#38f9d7)">
+    <div class="card-num">Unit 04</div>
+    <div class="card-title">ee / ea 字母組合發音規律</div>
+    <div class="card-sub">bee / deep / pea / weak / lead / bread / train / raise / paw / lawn…</div>
+    <div class="card-footer">
+      <span class="word-count">📚 31 個單字</span>
+      <div class="modes"><span class="mode-chip">👂</span><span class="mode-chip">✏️</span><span class="mode-chip">📖</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="unit5.html" style="--accent: linear-gradient(90deg,#fa709a,#fee140)">
+    <div class="card-num">Unit 05</div>
+    <div class="card-title">y 及其字母組合發音規律</div>
+    <div class="card-sub">puppy / cozy / shy / cry / day / gray / monkey / honey / boy / soy…</div>
+    <div class="card-footer">
+      <span class="word-count">📚 27 個單字</span>
+      <div class="modes"><span class="mode-chip">👂</span><span class="mode-chip">✏️</span><span class="mode-chip">📖</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="unit6.html" style="--accent: linear-gradient(90deg,#a18cd1,#fbc2eb)">
+    <div class="card-num">Unit 06</div>
+    <div class="card-title">三個字母組合發音規律</div>
+    <div class="card-sub">hare / share / fair / chair / fire / near / bear / deer / engineer…</div>
+    <div class="card-footer">
+      <span class="word-count">📚 27 個單字</span>
+      <div class="modes"><span class="mode-chip">👂</span><span class="mode-chip">✏️</span><span class="mode-chip">📖</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="unit7.html" style="--accent: linear-gradient(90deg,#fccb90,#d57eeb)">
+    <div class="card-num">Unit 07</div>
+    <div class="card-title">c 及其字母組合發音規律</div>
+    <div class="card-sub">face / rice / music / comic / quick / jacket / each / watch…</div>
+    <div class="card-footer">
+      <span class="word-count">📚 23 個單字</span>
+      <div class="modes"><span class="mode-chip">👂</span><span class="mode-chip">✏️</span><span class="mode-chip">📖</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="unit8.html" style="--accent: linear-gradient(90deg,#96fbc4,#f9f586)">
+    <div class="card-num">Unit 08</div>
+    <div class="card-title">n 及其字母組合發音規律</div>
+    <div class="card-sub">sunny / runner / ink / tank / along / king / spring / song / wrong…</div>
+    <div class="card-footer">
+      <span class="word-count">📚 23 個單字</span>
+      <div class="modes"><span class="mode-chip">👂</span><span class="mode-chip">✏️</span><span class="mode-chip">📖</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="unit9.html" style="--accent: linear-gradient(90deg,#fddb92,#d1fdff)">
+    <div class="card-num">Unit 09</div>
+    <div class="card-title">q, x, l, r, dr, tr 發音規律</div>
+    <div class="card-sub">fox / text / ill / hurry / needle / parrot / dream / dress / truck…</div>
+    <div class="card-footer">
+      <span class="word-count">📚 24 個單字</span>
+      <div class="modes"><span class="mode-chip">👂</span><span class="mode-chip">✏️</span><span class="mode-chip">📖</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="unit10.html" style="--accent: linear-gradient(90deg,#a1c4fd,#c2e9fb)">
+    <div class="card-num">Unit 10</div>
+    <div class="card-title">其他輔音字母發音規律</div>
+    <div class="card-sub">age / trouble / fridge / tough / wish / crash / youth / bath / mother…</div>
+    <div class="card-footer">
+      <span class="word-count">📚 25 個單字</span>
+      <div class="modes"><span class="mode-chip">👂</span><span class="mode-chip">✏️</span><span class="mode-chip">📖</span></div>
+    </div>
+  </a>
+
+</div>
+
+<footer>
+  <p>🎓 小學四年級英語發音互動練習 · 每輪隨機 10 題 · 即時回饋</p>
+</footer>
+
+</body>
+</html>
